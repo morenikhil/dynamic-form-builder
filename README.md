@@ -3,6 +3,7 @@
 A fully reusable Lightning Web Component that renders any form at runtime from a JSON/Custom Metadata configuration — no code changes needed to add, remove, or reconfigure fields.
 
 ---
+<img width="635" height="164" alt="DynamicFormBuilderExample" src="https://github.com/user-attachments/assets/866aab86-4b7c-4e67-bea1-38dc0d0655b1" />
 
 ## Quick Start (Home Page)
 
