@@ -1,0 +1,26 @@
+:host {
+    display: block;
+}
+
+.form-description {
+    color: var(--lwc-colorTextWeak, #706e6b);
+    margin-bottom: var(--lwc-spacingMedium, 1rem);
+}
+
+/* Ensure gutters render correctly inside card */
+.slds-gutters {
+    margin-left: calc(var(--lwc-spacingSmall, 0.75rem) * -1);
+    margin-right: calc(var(--lwc-spacingSmall, 0.75rem) * -1);
+}
+
+.slds-gutters > .slds-col {
+    padding-left: var(--lwc-spacingSmall, 0.75rem);
+    padding-right: var(--lwc-spacingSmall, 0.75rem);
+    margin-bottom: var(--lwc-spacingMedium, 1rem);
+}
+
+/* Full-width field override */
+.slds-col.full-width {
+    flex: 0 0 100%;
+    max-width: 100%;
+}

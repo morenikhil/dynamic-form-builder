@@ -1,0 +1,102 @@
+<template>
+    <lightning-card title={formTitle} icon-name="utility:form">
+        <div class="slds-card__body slds-card__body_inner">
+
+            <!-- Loading Spinner -->
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading form..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template lwc:if={hasError}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" size="x-small"
+                        class="slds-m-right_x-small"></lightning-icon>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+
+            <!-- Form Content -->
+            <template lwc:if={isFormReady}>
+                <form onsubmit={handleSubmit} novalidate>
+
+                    <!-- Form Description -->
+                    <template lwc:if={formDescription}>
+                        <p class="slds-text-body_regular slds-m-bottom_medium form-description">
+                            {formDescription}
+                        </p>
+                    </template>
+
+                    <!-- Field Grid -->
+                    <div class={gridClass}>
+                        <template for:each={processedFields} for:item="field">
+                            <div key={field.fieldName} class={field.columnClass}>
+                                <c-dynamic-form-field
+                                    field-config={field}
+                                    onvaluechange={handleFieldChange}
+                                    onvalidate={handleFieldValidation}>
+                                </c-dynamic-form-field>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Form-level validation errors -->
+                    <template lwc:if={hasFormErrors}>
+                        <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small"
+                            role="alert" aria-live="polite">
+                            <lightning-icon icon-name="utility:error" alternative-text="Form Errors"
+                                size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                            <h2>Please correct the errors below before submitting.</h2>
+                        </div>
+                    </template>
+
+                    <!-- Action Buttons -->
+                    <div class="slds-grid slds-grid_align-end slds-m-top_medium">
+                        <template lwc:if={showResetButton}>
+                            <lightning-button
+                                label="Reset"
+                                variant="neutral"
+                                onclick={handleReset}
+                                class="slds-m-right_small"
+                                disabled={isSubmitting}>
+                            </lightning-button>
+                        </template>
+
+                        <template lwc:if={showCancelButton}>
+                            <lightning-button
+                                label={cancelLabel}
+                                variant="neutral"
+                                onclick={handleCancel}
+                                class="slds-m-right_small"
+                                disabled={isSubmitting}>
+                            </lightning-button>
+                        </template>
+
+                        <lightning-button
+                            label={submitLabel}
+                            variant="brand"
+                            type="submit"
+                            onclick={handleSubmit}
+                            disabled={isSubmitting}>
+                        </lightning-button>
+                    </div>
+
+                </form>
+            </template>
+
+            <!-- Success State -->
+            <template lwc:if={isSubmitSuccess}>
+                <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                    <lightning-icon icon-name="utility:success" alternative-text="Success"
+                        size="small" class="slds-m-right_small"></lightning-icon>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small">{successMessage}</h2>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

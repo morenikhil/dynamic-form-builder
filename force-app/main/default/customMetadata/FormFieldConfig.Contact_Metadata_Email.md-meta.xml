@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Contact Metadata Email</label>
+    <protected>false</protected>
+    <values>
+        <field>Form_Config__c</field>
+        <value xsi:type="xsd:string">Contact_Metadata_Form</value>
+    </values>
+    <values>
+        <field>Field_Name__c</field>
+        <value xsi:type="xsd:string">Email</value>
+    </values>
+    <values>
+        <field>Label__c</field>
+        <value xsi:type="xsd:string">Email Address</value>
+    </values>
+    <values>
+        <field>Field_Type__c</field>
+        <value xsi:type="xsd:string">email</value>
+    </values>
+    <values>
+        <field>Is_Required__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Placeholder__c</field>
+        <value xsi:type="xsd:string">email@example.com</value>
+    </values>
+    <values>
+        <field>Help_Text__c</field>
+        <value xsi:type="xsd:string">We will use this to contact you.</value>
+    </values>
+    <values>
+        <field>Field_Order__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+</CustomMetadata>

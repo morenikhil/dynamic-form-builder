@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__Tab</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage">
+            <property name="formConfigName"      type="String"  label="Form Config Metadata Name"
+                description="Developer name of the FormConfig__mdt record."/>
+            <property name="formConfigJson"      type="String"  label="Form Config JSON"
+                description="Inline JSON config (overrides metadata name)."/>
+            <property name="targetObjectApiName" type="String"  label="Target Object API Name"
+                description="Salesforce object API name for record creation."/>
+            <property name="submitLabel"         type="String"  label="Submit Button Label"     default="Submit"/>
+            <property name="cancelLabel"         type="String"  label="Cancel Button Label"     default="Cancel"/>
+            <property name="successMessage"      type="String"  label="Success Message"         default="Form submitted successfully!"/>
+            <property name="showResetButton"     type="Boolean" label="Show Reset Button"       default="false"/>
+            <property name="showCancelButton"    type="Boolean" label="Show Cancel Button"      default="false"/>
+        </targetConfig>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="formConfigName"      type="String"  label="Form Config Metadata Name"/>
+            <property name="targetObjectApiName" type="String"  label="Target Object API Name"/>
+            <property name="submitLabel"         type="String"  label="Submit Button Label"     default="Submit"/>
+            <property name="showResetButton"     type="Boolean" label="Show Reset Button"       default="false"/>
+            <property name="showCancelButton"    type="Boolean" label="Show Cancel Button"      default="false"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

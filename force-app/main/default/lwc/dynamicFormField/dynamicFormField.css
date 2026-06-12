@@ -1,0 +1,17 @@
+:host {
+    display: block;
+}
+
+.field-wrapper {
+    width: 100%;
+}
+
+/* Section header styling */
+.slds-section__title.slds-theme_shade {
+    background-color: var(--lwc-colorBackgroundAlt, #f3f3f3);
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid var(--lwc-brandAccessible, #0176d3);
+    font-weight: 700;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+}

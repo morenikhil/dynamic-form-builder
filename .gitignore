@@ -1,0 +1,14 @@
+# Salesforce local tooling — never commit these
+.sf/
+.sfdx/
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store
+Thumbs.db

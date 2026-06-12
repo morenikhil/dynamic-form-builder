@@ -1,0 +1,349 @@
+<template>
+    <div class={fieldWrapperClass}>
+
+        <!-- TEXT -->
+        <template lwc:if={isText}>
+            <lightning-input
+                type="text"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                min-length={fieldConfig.minLength}
+                max-length={fieldConfig.maxLength}
+                pattern={fieldConfig.pattern}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                message-when-pattern-mismatch={fieldConfig.patternMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- EMAIL -->
+        <template lwc:if={isEmail}>
+            <lightning-input
+                type="email"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- PHONE -->
+        <template lwc:if={isPhone}>
+            <lightning-input
+                type="tel"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- NUMBER -->
+        <template lwc:if={isNumber}>
+            <lightning-input
+                type="number"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                min={fieldConfig.min}
+                max={fieldConfig.max}
+                step={fieldConfig.step}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                message-when-range-underflow={fieldConfig.minMessage}
+                message-when-range-overflow={fieldConfig.maxMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- CURRENCY -->
+        <template lwc:if={isCurrency}>
+            <lightning-input
+                type="number"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                formatter="currency"
+                step="0.01"
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- PERCENT -->
+        <template lwc:if={isPercent}>
+            <lightning-input
+                type="number"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                formatter="percent-fixed"
+                step="0.01"
+                min="0"
+                max="100"
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- DATE -->
+        <template lwc:if={isDate}>
+            <lightning-input
+                type="date"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                min={fieldConfig.min}
+                max={fieldConfig.max}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- DATETIME -->
+        <template lwc:if={isDatetime}>
+            <lightning-input
+                type="datetime"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- CHECKBOX / TOGGLE -->
+        <template lwc:if={isCheckbox}>
+            <lightning-input
+                type="checkbox"
+                label={fieldConfig.label}
+                checked={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleCheckboxChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- TOGGLE -->
+        <template lwc:if={isToggle}>
+            <lightning-input
+                type="toggle"
+                label={fieldConfig.label}
+                checked={fieldConfig.value}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-toggle-active={fieldConfig.toggleActiveLabel}
+                message-toggle-inactive={fieldConfig.toggleInactiveLabel}
+                data-field={fieldConfig.fieldName}
+                onchange={handleCheckboxChange}>
+            </lightning-input>
+        </template>
+
+        <!-- TEXTAREA -->
+        <template lwc:if={isTextarea}>
+            <lightning-textarea
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                max-length={fieldConfig.maxLength}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-textarea>
+        </template>
+
+        <!-- PICKLIST / SELECT -->
+        <template lwc:if={isPicklist}>
+            <lightning-combobox
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                options={fieldConfig.options}
+                placeholder={picklistPlaceholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-combobox>
+        </template>
+
+        <!-- MULTI-SELECT PICKLIST -->
+        <template lwc:if={isMultiPicklist}>
+            <lightning-dual-listbox
+                label={fieldConfig.label}
+                name={fieldConfig.fieldName}
+                source-label={fieldConfig.sourceLabel}
+                selected-label={fieldConfig.selectedLabel}
+                options={fieldConfig.options}
+                value={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}>
+            </lightning-dual-listbox>
+        </template>
+
+        <!-- URL -->
+        <template lwc:if={isUrl}>
+            <lightning-input
+                type="url"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                read-only={fieldConfig.readOnly}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- PASSWORD -->
+        <template lwc:if={isPassword}>
+            <lightning-input
+                type="password"
+                label={fieldConfig.label}
+                value={fieldConfig.value}
+                placeholder={fieldConfig.placeholder}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                min-length={fieldConfig.minLength}
+                max-length={fieldConfig.maxLength}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}
+                onblur={handleBlur}>
+            </lightning-input>
+        </template>
+
+        <!-- RADIO GROUP -->
+        <template lwc:if={isRadio}>
+            <lightning-radio-group
+                label={fieldConfig.label}
+                options={fieldConfig.options}
+                value={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}>
+            </lightning-radio-group>
+        </template>
+
+        <!-- CHECKBOX GROUP -->
+        <template lwc:if={isCheckboxGroup}>
+            <lightning-checkbox-group
+                label={fieldConfig.label}
+                options={fieldConfig.options}
+                value={fieldConfig.value}
+                required={fieldConfig.required}
+                disabled={fieldConfig.disabled}
+                field-level-help={fieldConfig.helpText}
+                message-when-value-missing={requiredMessage}
+                data-field={fieldConfig.fieldName}
+                onchange={handleChange}>
+            </lightning-checkbox-group>
+        </template>
+
+        <!-- LOOKUP (Record ID input) -->
+        <template lwc:if={isLookup}>
+            <lightning-record-picker
+                label={fieldConfig.label}
+                placeholder={fieldConfig.placeholder}
+                object-api-name={fieldConfig.lookupObject}
+                value={fieldConfig.value}
+                filter={fieldConfig.lookupFilter}
+                field-level-help={fieldConfig.helpText}
+                data-field={fieldConfig.fieldName}
+                onchange={handleLookupChange}>
+            </lightning-record-picker>
+        </template>
+
+        <!-- DISPLAY TEXT (read-only info block) -->
+        <template lwc:if={isDisplayText}>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label">{fieldConfig.label}</label>
+                <div class="slds-form-element__control">
+                    <p class="slds-form-element__static">{fieldConfig.value}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- SEPARATOR / SECTION HEADER -->
+        <template lwc:if={isSeparator}>
+            <div class="slds-col slds-size_1-of-1">
+                <div class="slds-section slds-is-open">
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate">{fieldConfig.label}</span>
+                    </h3>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

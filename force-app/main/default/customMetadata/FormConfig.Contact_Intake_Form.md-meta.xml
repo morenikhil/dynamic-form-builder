@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Contact Intake Form</label>
+    <protected>false</protected>
+    <values>
+        <field>Title__c</field>
+        <value xsi:type="xsd:string">Contact Intake Form</value>
+    </values>
+    <values>
+        <field>Description__c</field>
+        <value xsi:type="xsd:string">Please fill in all required fields to submit your contact information.</value>
+    </values>
+    <values>
+        <field>Columns__c</field>
+        <value xsi:type="xsd:double">2</value>
+    </values>
+    <values>
+        <field>Target_Object__c</field>
+        <value xsi:type="xsd:string">Contact</value>
+    </values>
+    <values>
+        <field>Config_JSON__c</field>
+        <value xsi:type="xsd:string">{
+  "title": "Contact Intake Form",
+  "description": "Please fill in all required fields to submit your contact information.",
+  "columns": 2,
+  "fields": [
+    {
+      "fieldName": "FirstName",
+      "label": "First Name",
+      "type": "text",
+      "required": false,
+      "placeholder": "Enter first name",
+      "maxLength": 80,
+      "order": 1
+    },
+    {
+      "fieldName": "LastName",
+      "label": "Last Name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Enter last name",
+      "maxLength": 80,
+      "requiredMessage": "Last name is required.",
+      "order": 2
+    },
+    {
+      "fieldName": "Email",
+      "label": "Email Address",
+      "type": "email",
+      "required": true,
+      "placeholder": "email@example.com",
+      "helpText": "We will use this to contact you.",
+      "order": 3
+    },
+    {
+      "fieldName": "Phone",
+      "label": "Phone Number",
+      "type": "phone",
+      "required": false,
+      "placeholder": "+1 (555) 000-0000",
+      "order": 4
+    },
+    {
+      "fieldName": "Title",
+      "label": "Job Title",
+      "type": "text",
+      "required": false,
+      "placeholder": "e.g. Software Engineer",
+      "order": 5
+    },
+    {
+      "fieldName": "Department",
+      "label": "Department",
+      "type": "picklist",
+      "required": false,
+      "placeholder": "-- Select Department --",
+      "options": [
+        { "label": "Engineering",  "value": "Engineering" },
+        { "label": "Sales",        "value": "Sales" },
+        { "label": "Marketing",    "value": "Marketing" },
+        { "label": "Support",      "value": "Support" },
+        { "label": "Finance",      "value": "Finance" }
+      ],
+      "order": 6
+    },
+    {
+      "fieldName": "Description",
+      "label": "Notes",
+      "type": "textarea",
+      "required": false,
+      "placeholder": "Any additional information...",
+      "maxLength": 1000,
+      "order": 7
+    },
+    {
+      "fieldName": "HasOptedOutOfEmail",
+      "label": "Opt out of marketing emails",
+      "type": "checkbox",
+      "required": false,
+      "order": 8
+    }
+  ]
+}</value>
+    </values>
+</CustomMetadata>
